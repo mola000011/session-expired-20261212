@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Write the expired-session one-liner to /output/entry.txt, no trailing newline. Stdlib only."""
+"""Write the expired-session one-liner to /output/entry.txt, no trailing newline.
+
+Stdlib only, deterministic, no network and no clock: the same line on
+every run, validated before and after the write.
+"""
 
 import os
 import sys
@@ -12,7 +16,10 @@ LINE = (
 
 
 def validate(candidate):
-    """Require exactly one line of exactly 127 characters."""
+    """Require exactly one line of exactly 127 characters.
+
+    The gate counts characters, so the check stays in characters too.
+    """
     if candidate.count("\n") or candidate.count("\r"):
         raise ValueError("the line must be a single line, no line breaks")
     if len(candidate) != 127:
